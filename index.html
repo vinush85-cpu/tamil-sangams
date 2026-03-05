@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>தமிழ் — The Ancient Voice | Sangam Era & Tamil Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+Tamil:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burnt: #c94a1a;
+    --gold: #d4a843;
+    --deep: #0d0a06;
+    --parchment: #f5ead5;
+    --stone: #8a7a6a;
+    --ink: #1a1410;
+    --terracotta: #b85c38;
+    --cream: #faf4e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--parchment);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: linear-gradient(to bottom, rgba(13,10,6,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-shadow: 0 0 30px rgba(212,168,67,0.4);
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--stone);
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,74,26,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(212,168,67,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 80% 20%, rgba(184,92,56,0.1) 0%, transparent 60%);
+  }
+
+  /* Decorative Tamil kolam pattern */
+  .kolam {
+    position: absolute;
+    width: 600px; height: 600px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.04;
+    animation: spin 60s linear infinite;
+  }
+
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .kolam-inner {
+    position: absolute;
+    width: 400px; height: 400px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.06;
+    animation: spin 40s linear infinite reverse;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--burnt);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-tamil {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow:
+      0 0 80px rgba(212,168,67,0.3),
+      0 0 160px rgba(212,168,67,0.1);
+    animation: fadeUp 1s ease 0.4s both;
+    letter-spacing: 8px;
+  }
+
+  .hero-title {
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    font-weight: 300;
+    color: var(--parchment);
+    letter-spacing: 3px;
+    margin-top: 0.5rem;
+    animation: fadeUp 1s ease 0.6s both;
+    font-style: italic;
+  }
+
+  .hero-divider {
+    width: 120px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+
+  .hero-desc {
+    max-width: 640px;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--stone);
+    font-weight: 300;
+    animation: fadeUp 1s ease 1s both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 4rem;
+    margin-top: 4rem;
+    animation: fadeUp 1s ease 1.2s both;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--stone);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeUp 1s ease 1.5s both;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem; letter-spacing: 3px;
+    color: var(--stone); text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--stone), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.3; transform: scaleY(0.5); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 7rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--burnt);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--parchment);
+    margin-bottom: 1rem;
+  }
+
+  .section-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .section-body {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--stone);
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── FULL-WIDTH SEPARATOR ── */
+  .sep {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(212,168,67,0.3), transparent);
+    margin: 0;
+  }
+
+  /* ── SANGAM SECTION ── */
+  .sangam-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .sangam-card {
+    border: 1px solid rgba(212,168,67,0.15);
+    padding: 2.5rem;
+    position: relative;
+    background: rgba(212,168,67,0.02);
+    transition: border-color 0.4s, background 0.4s;
+    overflow: hidden;
+  }
+
+  .sangam-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--burnt), var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+
+  .sangam-card:hover::before { transform: scaleX(1); }
+  .sangam-card:hover {
+    border-color: rgba(212,168,67,0.35);
+    background: rgba(212,168,67,0.04);
+  }
+
+  .card-era {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--burnt);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--parchment);
+    margin-bottom: 0.8rem;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--stone);
+  }
+
+  .card-num {
+    position: absolute;
+    bottom: 1.5rem; right: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 3rem;
+    color: rgba(212,168,67,0.06);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* ── ARCHAEOLOGICAL SITES ── */
+  .sites-section {
+    background: linear-gradient(to bottom, transparent, rgba(201,74,26,0.04), transparent);
+  }
+
+  .sites-full { max-width: none; padding: 7rem 0; }
+
+  .sites-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .sites-scroll {
+    display: flex; gap: 2px;
+    overflow-x: auto;
+    padding: 2rem 4rem;
+    scrollbar-width: none;
+    margin-top: 3rem;
+  }
+
+  .sites-scroll::-webkit-scrollbar { display: none; }
+
+  .site-panel {
+    flex: 0 0 320px;
+    height: 480px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,168,67,0.1);
+  }
+
+  .site-panel-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+
+  .site-panel:hover .site-panel-bg { transform: scale(1.05); }
+
+  .site-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,10,6,0.95) 30%, rgba(13,10,6,0.4) 70%, transparent 100%);
+  }
+
+  .site-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    transform: translateY(2rem);
+    transition: transform 0.4s ease;
+  }
+
+  .site-panel:hover .site-content { transform: translateY(0); }
+
+  .site-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 3px;
+    color: var(--burnt);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .site-name {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--parchment);
+    margin-bottom: 0.5rem;
+  }
+
+  .site-state {
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .site-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--stone);
+    opacity: 0;
+    transition: opacity 0.4s ease 0.1s;
+  }
+
+  .site-panel:hover .site-desc { opacity: 1; }
+
+  .site-icon {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    width: 50px; height: 50px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    border: 1px solid rgba(212,168,67,0.3);
+    background: rgba(13,10,6,0.6);
+  }
+
+  /* Site color bands */
+  .s1 .site-panel-bg { background: linear-gradient(135deg, #2a1a0a 0%, #1a0f07 100%); }
+  .s2 .site-panel-bg { background: linear-gradient(135deg, #1a2a1a 0%, #0f1a0f 100%); }
+  .s3 .site-panel-bg { background: linear-gradient(135deg, #2a1a1a 0%, #1a0f0f 100%); }
+  .s4 .site-panel-bg { background: linear-gradient(135deg, #2a2a1a 0%, #1a1a0f 100%); }
+  .s5 .site-panel-bg { background: linear-gradient(135deg, #1a1a2a 0%, #0f0f1a 100%); }
+  .s6 .site-panel-bg { background: linear-gradient(135deg, #2a1a2a 0%, #1a0f1a 100%); }
+
+  .site-decor {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px; height: 200px;
+    opacity: 0.05;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  /* ── LITERATURE TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding: 3rem 0;
+    margin-top: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(212,168,67,0.4), transparent);
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    align-items: flex-start;
+  }
+
+  .tl-item:nth-child(odd) { flex-direction: row; }
+  .tl-item:nth-child(even) { flex-direction: row-reverse; }
+
+  .tl-content {
+    flex: 1;
+    padding: 2rem;
+    border: 1px solid rgba(212,168,67,0.12);
+    background: rgba(212,168,67,0.02);
+    position: relative;
+  }
+
+  .tl-item:nth-child(odd) .tl-content { text-align: right; }
+  .tl-item:nth-child(even) .tl-content { text-align: left; }
+
+  .tl-dot {
+    flex: 0 0 auto;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--deep);
+    box-shadow: 0 0 20px rgba(212,168,67,0.5);
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tl-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-title-text {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--parchment);
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-tamil {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    opacity: 0.7;
+  }
+
+  .tl-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--stone);
+  }
+
+  /* ── INSCRIPTIONS ── */
+  .inscriptions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    border: 1px solid rgba(212,168,67,0.1);
+  }
+
+  .inscription-block {
+    padding: 2.5rem;
+    border-right: 1px solid rgba(212,168,67,0.1);
+    border-bottom: 1px solid rgba(212,168,67,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .inscription-block:hover { background: rgba(212,168,67,0.03); }
+
+  .inscription-block:nth-child(3n) { border-right: none; }
+
+  .inscription-script {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 2.5rem;
+    color: rgba(212,168,67,0.3);
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .inscription-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--parchment);
+    margin-bottom: 0.3rem;
+    letter-spacing: 1px;
+  }
+
+  .inscription-loc {
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--burnt);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .inscription-text {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--stone);
+  }
+
+  /* ── RESEARCH ── */
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .research-card {
+    padding: 2.5rem;
+    border-left: 3px solid var(--burnt);
+    background: rgba(201,74,26,0.03);
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .research-card:hover {
+    border-color: var(--gold);
+    background: rgba(212,168,67,0.04);
+  }
+
+  .research-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  .research-title {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--parchment);
+    margin-bottom: 0.8rem;
+  }
+
+  .research-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--stone);
+  }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-section {
+    background: linear-gradient(135deg, rgba(201,74,26,0.08), rgba(212,168,67,0.05));
+    border-top: 1px solid rgba(212,168,67,0.1);
+    border-bottom: 1px solid rgba(212,168,67,0.1);
+    text-align: center;
+    padding: 6rem 4rem;
+  }
+
+  .quote-text {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--gold);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    opacity: 0.9;
+  }
+
+  .quote-translation {
+    font-size: 1rem;
+    color: var(--stone);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .quote-source {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--burnt);
+    text-transform: uppercase;
+  }
+
+  /* ── DISCOVERIES ── */
+  .discoveries-list {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .discovery-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(212,168,67,0.08);
+    transition: background 0.3s;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .discovery-row:hover {
+    background: rgba(212,168,67,0.03);
+  }
+
+  .disc-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .disc-title {
+    font-size: 1rem;
+    color: var(--parchment);
+    font-weight: 400;
+  }
+
+  .disc-desc {
+    font-size: 0.85rem;
+    color: var(--stone);
+    line-height: 1.6;
+  }
+
+  .disc-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--burnt);
+    color: var(--burnt);
+    white-space: nowrap;
+  }
+
+  /* ── LANGUAGES TREE ── */
+  .lang-visual {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .lang-center {
+    text-align: center;
+    padding: 3rem;
+    border: 1px solid rgba(212,168,67,0.3);
+    background: rgba(212,168,67,0.03);
+    position: relative;
+  }
+
+  .lang-center-script {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(212,168,67,0.4);
+  }
+
+  .lang-center-label {
+    font-size: 0.8rem;
+    color: var(--stone);
+    margin-top: 0.5rem;
+    letter-spacing: 2px;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+  }
+
+  .lang-facts { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .lang-fact {
+    padding: 1.5rem;
+    border-left: 2px solid rgba(212,168,67,0.2);
+    transition: border-color 0.3s;
+  }
+
+  .lang-fact:hover { border-color: var(--gold); }
+
+  .lang-fact-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--parchment);
+    margin-bottom: 0.4rem;
+  }
+
+  .lang-fact-text {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--stone);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(212,168,67,0.1);
+    padding: 4rem;
+    text-align: center;
+  }
+
+  .footer-script {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 2rem;
+    color: rgba(212,168,67,0.3);
+    letter-spacing: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-text {
+    font-size: 0.85rem;
+    color: var(--stone);
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto 1rem;
+  }
+
+  .footer-mono {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: rgba(138,122,106,0.5);
+  }
+
+  /* ── DECORATIVE SVG PATTERNS ── */
+  svg.deco {
+    position: absolute;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .sangam-grid { grid-template-columns: 1fr; }
+    .timeline::before { left: 30px; }
+    .tl-item { flex-direction: column !important; padding-left: 3rem; }
+    .tl-dot { position: absolute; left: 22px; }
+    .timeline { position: relative; }
+    .tl-item { position: relative; }
+    .tl-content { text-align: left !important; }
+    .inscriptions-grid { grid-template-columns: 1fr; }
+    .research-grid { grid-template-columns: 1fr; }
+    .discovery-row { grid-template-columns: 1fr 1fr; }
+    .disc-year { display: none; }
+    .disc-tag { display: none; }
+    .lang-visual { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; justify-content: center; }
+    .sangam-grid { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">தமிழ்</div>
+  <ul class="nav-links">
+    <li><a href="#sangam">Sangam Era</a></li>
+    <li><a href="#sites">Sites</a></li>
+    <li><a href="#literature">Literature</a></li>
+    <li><a href="#inscriptions">Inscriptions</a></li>
+    <li><a href="#research">Research</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <svg class="kolam" viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="180" fill="none" stroke="#d4a843" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="140" fill="none" stroke="#d4a843" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="100" fill="none" stroke="#d4a843" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="60" fill="none" stroke="#d4a843" stroke-width="0.5"/>
+    <polygon points="200,30 370,290 30,290" fill="none" stroke="#d4a843" stroke-width="0.5"/>
+    <polygon points="200,370 370,110 30,110" fill="none" stroke="#d4a843" stroke-width="0.5"/>
+    <polygon points="200,50 350,275 50,275" fill="none" stroke="#c94a1a" stroke-width="0.3"/>
+  </svg>
+
+  <p class="hero-eyebrow">The World's Oldest Living Classical Language</p>
+  <div class="hero-tamil">தமிழ்</div>
+  <div class="hero-title">Tamil — Voice of 2500 Years</div>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">
+    From the wind-swept shores of Poompuhar to the granite hills of Keeladi, Tamil civilization whispers through stone, soil, and verse. Explore the world's only unbroken literary tradition spanning over two millennia.
+  </p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">2500+</span>
+      <span class="stat-label">Years of History</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2381</span>
+      <span class="stat-label">Sangam Poems</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">14</span>
+      <span class="stat-label">UNESCO Heritage Sites</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">800+</span>
+      <span class="stat-label">Brahmi Inscriptions</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- SANGAM ERA -->
+<div class="sep"></div>
+<section id="sangam">
+  <p class="section-label reveal">01 — The Sangam Age</p>
+  <h2 class="section-title reveal">The <em>Three Sangams</em><br>of Ancient Tamil Nadu</h2>
+  <p class="section-body reveal">
+    Tamil literary tradition speaks of three great Sangams (academies of poets) convened by Pandya kings over thousands of years. The Third Sangam (~300 BCE–300 CE), whose works survive, produced the corpus known as Sangam literature — a window into a sophisticated Iron Age civilization.
+  </p>
+
+  <div class="sangam-grid">
+    <div class="sangam-card reveal">
+      <div class="card-era">First Sangam · Muthal Sangam</div>
+      <div class="card-title">The Primordial Assembly</div>
+      <p class="card-text">
+        Held at the legendary city of "Then Madurai," said to have been submerged by the sea. Lasted 4,400 years with 4,449 poets. Among them were gods like Shiva and Murugan, and sages like Agastya. No texts survive from this era, but its legacy forms the mythic foundation of Tamil identity. Tamil tradition claims Agastya compiled the first Tamil grammar, Agattiyam.
+      </p>
+      <div class="card-num">I</div>
+    </div>
+
+    <div class="sangam-card reveal">
+      <div class="card-era">Second Sangam · Idai Sangam</div>
+      <div class="card-title">The Middle Assembly</div>
+      <p class="card-text">
+        Convened at Kapadapuram, another city said to have been claimed by the ocean. Lasted 3,700 years. Poets numbered 3,700 and the chief works included Tolkappiyam's predecessor. The Pandya king Kaduvan Maran was a patron. Though largely mythological, this period bridges the first assembly and the historicaly documented third one.
+      </p>
+      <div class="card-num">II</div>
+    </div>
+
+    <div class="sangam-card reveal">
+      <div class="card-era">Third Sangam · Kadai Sangam · ~300 BCE–300 CE</div>
+      <div class="card-title">The Historical Assembly</div>
+      <p class="card-text">
+        Located in Madurai, lasting 1,850 years with 449 poets under 49 Pandya kings. This assembly produced the surviving corpus: the Ettuthokai (Eight Anthologies), Pattupattu (Ten Idylls), and Tolkappiyam — one of the world's oldest surviving grammars. The Tamil Brahmi inscriptions found across Tamil Nadu date to this era.
+      </p>
+      <div class="card-num">III</div>
+    </div>
+
+    <div class="sangam-card reveal">
+      <div class="card-era">Political Landscape</div>
+      <div class="card-title">The Three Crowned Kings</div>
+      <p class="card-text">
+        Sangam-age Tamil Nadu was ruled by three great dynasties — the Cheras (west coast, Karur capital), Cholas (Kaveri delta, Uraiyur capital), and Pandyas (deep south, Madurai capital). These "Moovendar" (Three Kings) frequently warred and feasted, their courts teeming with poets who sang of love (akam) and war (puram) with extraordinary precision and emotional depth.
+      </p>
+      <div class="card-num">⚔</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="quote-text">
+    யாதும் ஊரே யாவரும் கேளிர்<br>தீதும் நன்றும் பிறர்தர வாரா
+  </div>
+  <p class="quote-translation">"Every land is my homeland; every person is my kin. Good and evil come not from others, but from within."</p>
+  <p class="quote-source">Kaniyan Pungundranar · Purananuru · ~200 BCE</p>
+</div>
+
+<!-- ARCHAEOLOGICAL SITES -->
+<div class="sep"></div>
+<div id="sites" style="background: rgba(201,74,26,0.02); padding: 7rem 0;">
+  <div style="max-width:1300px; margin:0 auto; padding: 0 4rem;">
+    <p class="section-label reveal">02 — Archaeological Sites</p>
+    <h2 class="section-title reveal">Where <em>Earth Speaks</em><br>in Ancient Tongues</h2>
+    <p class="section-body reveal">
+      From Keeladi's urban civilization to Adichanallur's megalithic burial urns, Tamil Nadu's soil holds millennia of secrets. These excavation sites are rewriting the timeline of South Asian civilization.
+    </p>
+  </div>
+  <div class="sites-scroll">
+    <div class="site-panel s1">
+      <div class="site-panel-bg"></div>
+      <svg class="site-decor" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#d4a843" stroke-width="1"/>
+        <circle cx="100" cy="100" r="50" fill="none" stroke="#d4a843" stroke-width="1"/>
+        <line x1="20" y1="100" x2="180" y2="100" stroke="#d4a843" stroke-width="0.5"/>
+        <line x1="100" y1="20" x2="100" y2="180" stroke="#d4a843" stroke-width="0.5"/>
+      </svg>
+      <div class="site-gradient"></div>
+      <div class="site-icon">🏺</div>
+      <div class="site-content">
+        <div class="site-tag">Excavated 2015–Present</div>
+        <div class="site-name">Keeladi</div>
+        <div class="site-state">Sivaganga, Tamil Nadu</div>
+        <div class="site-desc">A 2,600-year-old urban settlement on the Vaigai River banks. Evidence of a literate, industrialized society pre-dating the Sangam period. Findings include Tamil Brahmi inscriptions, spindle whorls, terracotta figurines, copper objects, and gold ornaments. Over 5,000 artifacts unearthed. Challenges the view that Sangam civilization was purely pastoral.</div>
+      </div>
+    </div>
+
+    <div class="site-panel s2">
+      <div class="site-panel-bg"></div>
+      <div class="site-gradient"></div>
+      <div class="site-icon">⚱️</div>
+      <div class="site-content">
+        <div class="site-tag">Excavated 1876, 2004–2009</div>
+        <div class="site-name">Adichanallur</div>
+        <div class="site-state">Tirunelveli, Tamil Nadu</div>
+        <div class="site-desc">A 3,800-year-old megalithic burial site spanning 114 acres. Over 169 urns containing skeletal remains, copper and bronze objects, pottery, and iron artifacts. Carbon dating places burials between 1000–800 BCE. Some urns contained human skulls with rice grains inside — evidence of elaborate funeral rites. A UNESCO-recognized site of global significance.</div>
+      </div>
+    </div>
+
+    <div class="site-panel s3">
+      <div class="site-panel-bg"></div>
+      <div class="site-gradient"></div>
+      <div class="site-icon">⚓</div>
+      <div class="site-content">
+        <div class="site-tag">Marine Excavation</div>
+        <div class="site-name">Poompuhar</div>
+        <div class="site-state">Nagapattinam, Tamil Nadu</div>
+        <div class="site-desc">Ancient port city of the Chola kingdom, known as Kaveripattinam in Sangam texts. Underwater excavations reveal submerged structures 5–7 km offshore, with artifacts dating to 1500 BCE. The Manimekalai and Silappadikaram epics describe its grandeur. Marine Archaeological Centre surveys found carved stones and ancient anchors beneath the Bay of Bengal.</div>
+      </div>
+    </div>
+
+    <div class="site-panel s4">
+      <div class="site-panel-bg"></div>
+      <div class="site-gradient"></div>
+      <div class="site-icon">🪨</div>
+      <div class="site-content">
+        <div class="site-tag">Iron Age Site</div>
+        <div class="site-name">Kodumanal</div>
+        <div class="site-state">Erode, Tamil Nadu</div>
+        <div class="site-desc">A major Iron Age and Early Historic site on the Noyyal River. Known for semi-precious stone bead-making, cotton textiles, and iron smelting. Tamil Brahmi inscriptions found here. Excavations revealed evidence of a 2,200-year-old craft industry exporting beryl, quartz, and carnelian beads to Rome. A key stop on the ancient spice and gem trade route.</div>
+      </div>
+    </div>
+
+    <div class="site-panel s5">
+      <div class="site-panel-bg"></div>
+      <div class="site-gradient"></div>
+      <div class="site-icon">🌊</div>
+      <div class="site-content">
+        <div class="site-tag">Port & Trade Site</div>
+        <div class="site-name">Arikamedu</div>
+        <div class="site-state">Puducherry</div>
+        <div class="site-desc">Ancient port known to Romans as Poduke. Excavations by Mortimer Wheeler (1945) and Jean-Marie Casal revealed Roman amphorae, Arretine pottery (1st century BCE–CE), glass beads, and local Rouletted Ware. This site proved direct Sangam-Roman maritime trade. Tamil inscriptions and Roman coins confirm a vibrant Indo-Roman commercial exchange over 2,000 years ago.</div>
+      </div>
+    </div>
+
+    <div class="site-panel s6">
+      <div class="site-panel-bg"></div>
+      <div class="site-gradient"></div>
+      <div class="site-icon">💎</div>
+      <div class="site-content">
+        <div class="site-tag">Excavated 2017–Present</div>
+        <div class="site-name">Porunthal</div>
+        <div class="site-state">Palani, Dindigul</div>
+        <div class="site-desc">A sensational find: paddy grains and a Tamil Brahmi-inscribed pot carbon-dated to 490 BCE — pushing Tamil literacy back by several centuries. Excavations revealed a 2,500-year-old burial site with gold ornaments, iron tools, and pottery. Challenges the conventional dating of written Tamil and suggests an even older literate Tamil civilization than previously believed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LITERATURE TIMELINE -->
+<div class="sep"></div>
+<section id="literature">
+  <p class="section-label reveal">03 — Sangam Literature</p>
+  <h2 class="section-title reveal">Poems That <em>Outlived</em><br>Their Empires</h2>
+  <p class="section-body reveal">
+    The Sangam corpus represents one of humanity's greatest literary achievements — over 2,000 poems by 473 identified poets (including 30 women), covering the full spectrum of human experience with startling modernity.
+  </p>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-content">
+        <div class="tl-year">~300 BCE</div>
+        <div class="tl-title-text">Tolkappiyam</div>
+        <div class="tl-tamil">தொல்காப்பியம்</div>
+        <div class="tl-desc">The oldest surviving Tamil grammar and one of the world's oldest linguistic texts. Composed by Tolkappiyar, it covers phonology, morphology, and poetics. Uniquely, it codifies the "tinai" system — five ecological landscapes (kurinji, mullai, marutham, neytal, palai) each associated with specific emotional states, seasons, and poetic motifs.</div>
+      </div>
+      <div class="tl-dot"></div>
+      <div style="flex:1"></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div style="flex:1"></div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-year">~100 BCE–200 CE</div>
+        <div class="tl-title-text">Ettuthokai (Eight Anthologies)</div>
+        <div class="tl-tamil">எட்டுத்தொகை</div>
+        <div class="tl-desc">Eight collections of 2,381 poems by 473 poets. Includes Akananuru (400 love poems), Purananuru (400 heroic poems), Kuruntokai (400 short love poems), Natrinai (400 nature poems), Ainkurunuru (500 short poems), Kalittokai, Paripatal, and Patiruppattu. Together they form an unrivaled record of Iron Age Tamil society, ecology, and emotion.</div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-content">
+        <div class="tl-year">~100–300 CE</div>
+        <div class="tl-title-text">Pattupattu (Ten Idylls)</div>
+        <div class="tl-tamil">பத்துப்பாட்டு</div>
+        <div class="tl-desc">Ten longer poems celebrating kings, landscapes, and deities. The Purananuru and these works document trade, warfare, music, dance, festivals, and court life. Tirumurugarruppadai (In Praise of Murugan) is among the earliest devotional poems in any language. Mathuraikkanci vividly describes the city of Madurai's markets, temples, and daily life.</div>
+      </div>
+      <div class="tl-dot"></div>
+      <div style="flex:1"></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div style="flex:1"></div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-year">~100–500 CE</div>
+        <div class="tl-title-text">The Twin Epics</div>
+        <div class="tl-tamil">சிலப்பதிகாரம் · மணிமேகலை</div>
+        <div class="tl-desc">Silappadikaram by Ilanko Adikal and Manimekalai by Sittalai Sattanar are considered the earliest Tamil epics. Silappadikaram tells of Kannagi and Kovalan — a story of love, justice, and divine wrath that destroys Madurai itself. Manimekalai is a Buddhist epic of compassion and philosophy. Together they reveal Tamil society's religious diversity and cosmopolitan character.</div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-content">
+        <div class="tl-year">~200–400 CE</div>
+        <div class="tl-title-text">Tirukkural</div>
+        <div class="tl-tamil">திருக்குறள்</div>
+        <div class="tl-desc">Composed by Thiruvalluvar, the Kural consists of 1,330 couplets on virtue (Aram), wealth (Porul), and love (Inbam). Translated into 80+ languages, it remains one of humanity's most translated secular texts. Called the "Ulaga Podhu Marai" (Universal Holy Scripture), its aphoristic wisdom transcends culture, religion, and time — as relevant today as 2,000 years ago.</div>
+      </div>
+      <div class="tl-dot"></div>
+      <div style="flex:1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPTIONS -->
+<div class="sep"></div>
+<section id="inscriptions">
+  <p class="section-label reveal">04 — Inscriptions & Scripts</p>
+  <h2 class="section-title reveal">Stone as <em>Archive</em></h2>
+  <p class="section-body reveal">
+    Tamil Brahmi (Tamili) inscriptions found across Tamil Nadu, Sri Lanka, and Southeast Asia provide irrefutable archaeological proof of Tamil literacy dating back to the 3rd century BCE — and possibly earlier.
+  </p>
+
+  <div class="inscriptions-grid reveal">
+    <div class="inscription-block">
+      <div class="inscription-script">க</div>
+      <div class="inscription-name">Tamil Brahmi Script</div>
+      <div class="inscription-loc">Pan-Tamil Nadu · 3rd c. BCE</div>
+      <div class="inscription-text">An adapted version of Brahmi script used exclusively for Tamil. Found on pottery, cave walls, and burial urns. The Porunthal pot inscription (490 BCE) is among the oldest. Over 60 cave inscriptions found in Madurai, Pudukkottai, and Dindigul districts record donations by merchants to Jain ascetics.</div>
+    </div>
+
+    <div class="inscription-block">
+      <div class="inscription-script">வ</div>
+      <div class="inscription-name">Edakkal Cave Inscriptions</div>
+      <div class="inscription-loc">Wayanad, Kerala · 2nd c. BCE</div>
+      <div class="inscription-text">Among the earliest known Tamil inscriptions, found in a natural cave in Kerala's Wayanad district. The name "Edakkal" appears in ancient Tamil Brahmi, indicating Tamil settlement in Kerala during the Sangam period. The cave also contains Neolithic pictographs, making it a layered archaeological treasure spanning millennia.</div>
+    </div>
+
+    <div class="inscription-block">
+      <div class="inscription-script">ம</div>
+      <div class="inscription-name">Mangulam Inscriptions</div>
+      <div class="inscription-loc">Madurai · 3rd–2nd c. BCE</div>
+      <div class="inscription-text">Rock-cut cave inscriptions in Tamil Brahmi script naming Jain monks and merchants. These are among the earliest datable Tamil inscriptions, contemporaneous with the Ashokan edicts. They reveal the existence of organized mercantile communities and religious institutions in Tamil Nadu during the Mauryan period.</div>
+    </div>
+
+    <div class="inscription-block">
+      <div class="inscription-script">ஊ</div>
+      <div class="inscription-name">Keeladi Pot Inscriptions</div>
+      <div class="inscription-loc">Sivaganga · ~600 BCE</div>
+      <div class="inscription-text">Pottery shards with Tamil script letters found at Keeladi suggest an urban literate population over 2,600 years ago. The inscriptions include personal names and possibly ownership marks. This pushes the origin of Tamil literacy centuries before the previously accepted timeline, reshaping our understanding of when and where Tamil script emerged.</div>
+    </div>
+
+    <div class="inscription-block">
+      <div class="inscription-script">ன</div>
+      <div class="inscription-name">Pugalur Inscriptions</div>
+      <div class="inscription-loc">Karur · 1st–2nd c. CE</div>
+      <div class="inscription-text">Located near ancient Karur (Vanji), capital of the Chera kingdom. These rock inscriptions mention Chera kings by name and include dedications to cave-dwelling ascetics. They provide the only epigraphic confirmation of Chera royal lineages mentioned in Sangam literature, bridging literary and archaeological evidence.</div>
+    </div>
+
+    <div class="inscription-block">
+      <div class="inscription-script">ரு</div>
+      <div class="inscription-name">Sri Lankan Tamil Inscriptions</div>
+      <div class="inscription-loc">Anuradhapura · 3rd c. BCE</div>
+      <div class="inscription-text">Tamil Brahmi inscriptions found at Anuradhapura, Tissamaharama, and Kudumbiyal in Sri Lanka confirm Tamil presence on the island from at least 300 BCE. These traders, described as "Dameda" (Tamil) in Pali chronicles, established permanent settlements and left inscriptions recording gifts to Buddhist and Jain monasteries.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVERIES -->
+<div class="sep"></div>
+<section id="discoveries">
+  <p class="section-label reveal">05 — Key Discoveries</p>
+  <h2 class="section-title reveal">Milestones in<br><em>Tamil Archaeology</em></h2>
+
+  <div class="discoveries-list reveal">
+    <div class="discovery-row">
+      <div class="disc-year">1876</div>
+      <div class="disc-title">Adichanallur Megalithic Urns</div>
+      <div class="disc-desc">German geologist Jagor first recorded this burial site. British collector A. Rea's 1904 excavation unearthed gold diadems, iron weapons, and 169 burial urns in a 114-acre site.</div>
+      <div class="disc-tag">Burial · Megalith</div>
+    </div>
+    <div class="discovery-row">
+      <div class="disc-year">1945</div>
+      <div class="disc-title">Arikamedu Roman Connection</div>
+      <div class="disc-desc">Mortimer Wheeler's excavation proved direct Roman-Tamil maritime trade, finding Roman amphorae and Arretine pottery alongside local ceramics — the first archaeological proof of Indo-Roman commerce.</div>
+      <div class="disc-tag">Trade · Roman</div>
+    </div>
+    <div class="discovery-row">
+      <div class="disc-year">1980s</div>
+      <div class="disc-title">Tamil Brahmi Reclassification</div>
+      <div class="disc-desc">Iravatham Mahadevan's landmark work "Early Tamil Epigraphy" catalogued 450+ Tamil Brahmi inscriptions, establishing a systematic corpus and proving Tamil's unique adaptation of Brahmi for its phonology.</div>
+      <div class="disc-tag">Epigraphy · Script</div>
+    </div>
+    <div class="discovery-row">
+      <div class="disc-year">2004</div>
+      <div class="disc-title">Adichanallur Gold Diadem</div>
+      <div class="disc-desc">ASI's fresh excavations yielded a 2,800-year-old gold diadem with intricate designs — evidence of skilled goldsmithing and elite burial customs in Sangam-era South India, now displayed at Chennai Museum.</div>
+      <div class="disc-tag">Gold · Burial</div>
+    </div>
+    <div class="discovery-row">
+      <div class="disc-year">2012</div>
+      <div class="disc-title">Porunthal Paddy & Inscription</div>
+      <div class="disc-desc">Carbon-dated paddy grains and a Tamil Brahmi-inscribed pot from Porunthal dated to 490 BCE shocked the archaeological world, pushing Tamil literacy back by 200+ years from the accepted timeline.</div>
+      <div class="disc-tag">Literacy · Dating</div>
+    </div>
+    <div class="discovery-row">
+      <div class="disc-year">2015</div>
+      <div class="disc-title">Keeladi Urban Civilization</div>
+      <div class="disc-desc">ASI's excavation revealed a planned 2,600-year-old city with brick structures, drainage systems, Tamil Brahmi pottery, and evidence of iron smelting and cotton textile production — an urban civilization pre-dating Sangam literature.</div>
+      <div class="disc-tag">Urban · Civilization</div>
+    </div>
+    <div class="discovery-row">
+      <div class="disc-year">2019</div>
+      <div class="disc-title">Keeladi Phase 4 Report</div>
+      <div class="disc-desc">The Tamil Nadu government's Phase 4 Keeladi report confirmed the site as a 6th-century BCE urban center. Gold ornaments, copper objects, 5,820 artifacts, and evidence of a sophisticated water management system were documented.</div>
+      <div class="disc-tag">Urban · 6th c. BCE</div>
+    </div>
+    <div class="discovery-row">
+      <div class="disc-year">2023</div>
+      <div class="disc-title">Mayiladumparai Paleolithic Find</div>
+      <div class="disc-desc">Archaeological find of Paleolithic tools dating 3,200 years near Karur, suggesting continuous human habitation of the Tamil region from the Bronze Age through the Iron Age and into historical periods without cultural break.</div>
+      <div class="disc-tag">Paleolithic · Bronze Age</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGE RESEARCH -->
+<div class="sep"></div>
+<section id="research">
+  <p class="section-label reveal">06 — Tamil Research</p>
+  <h2 class="section-title reveal">A Language<br><em>Scientists Study</em></h2>
+  <p class="section-body reveal">
+    Tamil is not merely ancient — it is alive, evolving, and scientifically fascinating. From Dravidian linguistics to neuroscience studies of its unique phonology, Tamil continues to astonish researchers worldwide.
+  </p>
+
+  <div class="lang-visual">
+    <div class="lang-center reveal">
+      <div class="lang-center-script">தமிழ்</div>
+      <div class="lang-center-label">Proto-Dravidian Root</div>
+      <div style="margin-top:1.5rem; font-size:0.8rem; color:var(--stone); line-height:1.7;">
+        Tamil belongs to the Dravidian language family — entirely unrelated to Sanskrit or Indo-European languages. With 247 million speakers, it is the world's oldest continuously spoken classical language with a living literary tradition.
+      </div>
+    </div>
+    <div class="lang-facts">
+      <div class="lang-fact reveal">
+        <div class="lang-fact-title">Unique Phonology</div>
+        <div class="lang-fact-text">Tamil has sounds not found in any other major language — the retroflex ழ (zha), unique retroflex laterals, and a three-way distinction in stops (voiced, voiceless, aspirated). Neurolinguistics research shows Tamil speakers use distinct brain patterns for retroflex consonants.</div>
+      </div>
+      <div class="lang-fact reveal">
+        <div class="lang-fact-title">Diglossia: Two Living Registers</div>
+        <div class="lang-fact-text">Tamil uniquely maintains two simultaneous registers: Classical (Centamil) used in literature and formal contexts, and Colloquial (Koduntamil) used in everyday speech. This 2,000-year-old diglossia makes Tamil a living laboratory for sociolinguistics.</div>
+      </div>
+      <div class="lang-fact reveal">
+        <div class="lang-fact-title">Computational & AI Research</div>
+        <div class="lang-fact-text">Tamil's agglutinative morphology (words formed by combining many morphemes) makes it invaluable for NLP research. IIT Madras, AU-KBC Research Centre, and global institutions study Tamil for speech recognition, machine translation, and computational linguistics, developing Tamil-specific AI models.</div>
+      </div>
+      <div class="lang-fact reveal">
+        <div class="lang-fact-title">Genetic & Migration Studies</div>
+        <div class="lang-fact-text">DNA studies of Tamil Nadu populations (David Reich's lab, Harvard) reveal a deep ancestral lineage — the "Ancestral South Indians" (ASI) — genetically distinct from North Indians. Combined with linguistic evidence, this supports the hypothesis of a pre-Aryan Dravidian civilization of great antiquity and complexity.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="research-grid" style="margin-top: 4rem;">
+    <div class="research-card reveal">
+      <div class="research-icon">🔬</div>
+      <div class="research-title">The Dravidian Language Family</div>
+      <div class="research-text">Tamil is the oldest member of the Dravidian family (80+ languages, 220M+ speakers). Proto-Dravidian — the reconstructed ancestor — was likely spoken around 4000–3000 BCE. Some scholars, including Asko Parpola, link it to the Indus Valley script. Tamil, Kannada, Telugu, and Malayalam are the four major literary Dravidian languages, all with classical status.</div>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="research-icon">📜</div>
+      <div class="research-title">The Indus Script Connection</div>
+      <div class="research-text">Finnish Indologist Asko Parpola spent decades arguing that the undeciphered Indus Valley script (Harappan) represents an early Dravidian language — possibly ancestral Proto-Dravidian. While debated, the hypothesis is supported by Dravidian fish-word cognates matching Indus fish-sign frequency patterns. If proven, Tamil's roots extend to 2600–1900 BCE Harappan civilization.</div>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="research-icon">🌏</div>
+      <div class="research-title">Tamil Diaspora & Global Reach</div>
+      <div class="research-text">Tamil was spread by traders and migrants across Southeast Asia. Tamil inscriptions found in Thailand, Malaysia, Indonesia, and Vietnam date from 700–1300 CE. The Chola Empire's naval campaigns spread Tamil culture to Java, Sumatra, and the Malay Peninsula. Tamil is an official language in India, Sri Lanka, Singapore, and has heritage status in Malaysia.</div>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="research-icon">🏛️</div>
+      <div class="research-title">Classical Language Recognition</div>
+      <div class="research-text">The Government of India granted Tamil "Classical Language" status in 2004 — the first to receive this designation. The criteria: literary tradition over 1,500 years, an ancient original literature, and being not borrowed from another language. Tamil's scholarly ecosystem includes the Central Institute of Classical Tamil, producing critical editions of ancient texts.</div>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="research-icon">🧬</div>
+      <div class="research-title">Population Genetics & Tamil Origins</div>
+      <div class="research-text">Genome-wide studies show Tamil Nadu populations carry the highest percentage of "Ancestral South Indian" (ASI) ancestry — a lineage that diverged from other human populations ~40,000–60,000 years ago. This ancient population is the source of Dravidian language speakers. Tamil Nadu's isolation through the Western and Eastern Ghats helped preserve this deep genetic lineage.</div>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="research-icon">💻</div>
+      <div class="research-title">Digital Tamil & Corpus Research</div>
+      <div class="research-text">The Tamil Virtual Academy (Tamil Nadu government) has digitized the entire Sangam corpus. Projects like the Tamil Heritage Foundation and Encyclopaedia of Tamil Literature are creating machine-readable ancient Tamil texts. Researchers use computational tools to study meter, intertextuality, and authorship patterns in 2,000-year-old poems — applying 21st-century methods to ancient literature.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="sep"></div>
+<footer>
+  <div class="footer-script">தமிழ் · செம்மொழி</div>
+  <p class="footer-text">
+    Tamil is not merely a language — it is a civilization, an art form, a science, and a living bridge across 2,500 years of human history. To study Tamil is to encounter humanity's deepest roots.
+  </p>
+  <p style="font-family:'Noto Serif Tamil',serif; font-size:1.1rem; color:var(--gold); opacity:0.6; margin-bottom:1.5rem;">
+    மொழிகளுள் தமிழ்மொழி போல் இனிதாவது எங்கும் காணோம்
+  </p>
+  <p class="footer-mono">© 2025 · Tamil Heritage Digital Archive · Compiled from ASI Reports, EFEO, IIT Madras, & Tamil Virtual Academy</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(entry.target.parentNode.children).indexOf(entry.target) % 4));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 200) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : 'var(--stone)';
+    });
+  });
+
+  // Parallax hero
+  window.addEventListener('scroll', () => {
+    const hero = document.querySelector('.hero');
+    const scroll = window.scrollY;
+    if (scroll < window.innerHeight) {
+      hero.style.transform = `translateY(${scroll * 0.3}px)`;
+    }
+  });
+</script>
+</body>
+</html>
